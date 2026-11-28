@@ -1,20 +1,20 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        map<int,int> mpp;
         int n = nums.size();
-
-        for(int i=0; i<n; i++){
-            mpp[nums[i]]++;
-        }
-
-        int ans;
-
-        for(auto it: mpp){
-            if(it.second > n/2){
-                ans = it.first;
+        int el = nums[0];
+        int count = 1;
+        
+        for(int i=1; i<n; i++){
+            if(nums[i] == el){
+                count++;
+            }else{
+                count--;
+            }
+            if(count == 0){
+                el = nums[i+1];
             }
         }
-        return ans;
+        return el;
     }
 };
