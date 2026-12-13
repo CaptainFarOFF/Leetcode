@@ -2,37 +2,11 @@ class Solution {
 public:
     vector<int> searchRange(vector<int>& nums, int target) {
         int n = nums.size();
-        int l = 0;
-        int h = n-1;
-        int first = -1;
-        int last = -1;
-
-        while(l <= h){
-            int mid = (l+h)/2;
-            if(nums[mid] >= target){
-                if(nums[mid] == target){
-                    first = mid;
-                }
-                h = mid-1;
-            }else{
-                l = mid+1;
-            }
+        int lb = lower_bound(nums.begin(), nums.end(), target) - nums.begin();
+        if(lb == n || nums[lb] != target){
+            return {-1,-1};
         }
-
-        l = 0;
-        h = n-1;
-
-        while(l <= h){
-            int mid = (l+h)/2;
-            if(nums[mid] <= target){
-                if(nums[mid] == target){
-                    last = mid;
-                }
-                l = mid+1;
-            }else{
-                h = mid-1;
-            }
-        }
-        return {first, last};
+        int ub = upper_bound(nums.begin(), nums.end(), target) - nums.begin();
+        return {lb,ub-1};
     }
 };
